@@ -5,20 +5,20 @@ import Link from "next/link"
 import { useEffect, useRef } from "react"
 import { gsap } from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
-import { motion, useInView, useReducedMotion } from "framer-motion"
+import { motion, useInView, useReducedMotion, type Variants } from "framer-motion"
 
 gsap.registerPlugin(ScrollTrigger)
 
-const colVariants = {
+const colVariants: Variants = {
   hidden: { opacity: 0, y: 28 },
   show: (i: number) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.65, ease: [0.33, 1, 0.68, 1], delay: i * 0.09 },
+    transition: { duration: 0.65, ease: [0.33, 1, 0.68, 1] as [number, number, number, number], delay: i * 0.09 },
   }),
 }
 
-const barVariants = {
+const barVariants: Variants = {
   hidden: { opacity: 0 },
   show: { opacity: 1, transition: { duration: 0.5, ease: "easeOut", delay: 0.4 } },
 }
